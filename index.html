@@ -333,26 +333,24 @@
       justify-content: space-between;
       align-items: center;
     }
-    .cart-item > div {
-      .cart-item strong {
-  font-size: 16px;
-}
-
-.cart-item > div p {
-  font-size: 13px;
-}
-
-.cart-item > div span {
-  font-size: 13px;
-}
+   .cart-item > div {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
 
+.cart-item strong {
+  font-size: 16px;
+}
+
 .cart-item > div p {
+  font-size: 13px;
   margin: 0;
+}
+
+.cart-item > div span {
+  font-size: 13px;
 }
 
     .remove-btn {
@@ -629,7 +627,30 @@
       once the store details are finalized.
     </p>
   </aside>
+<div class="checkout-panel" id="checkout-panel">
+  <div class="checkout-content">
+    <button class="close-btn" onclick="closeCheckout()">×</button>
 
+    <h2>Checkout</h2>
+    <p>Your order summary</p>
+
+    <div id="checkout-summary"></div>
+
+    <h3>Choose Payment Method</h3>
+
+    <button onclick="showGCash()">Pay with GCash</button>
+
+    <button onclick="payMessenger()">Continue with Messenger</button>
+
+    <div id="gcash-details" style="display:none;">
+      <h3>GCash Payment</h3>
+      <p>Account Name: ALVERA PLACEHOLDER</p>
+      <p>GCash Number: 09XX XXX XXXX</p>
+      <p>Please wait for confirmation of the official payment details.</p>
+    </div>
+  </div>
+</div>
+  
 <script>
 (function() {
   const products = {
@@ -719,35 +740,69 @@
     updateCart();
   }
 
-  function checkout() {
-    if (cart.length === 0) {
-      alert("Your shopping bag is empty!");
-      return;
-    }
-
-    const orderSummary = cart.map(item =>
-      `${item.name} x ${item.quantity} - ₱${(products[item.name] * item.quantity).toLocaleString('en-PH')}`
-    ).join('\n');
-
-    const subtotal = cart.reduce((sum, item) =>
-      sum + products[item.name] * item.quantity, 0
-    );
-
-    const message = `Hello Alvera! I'd like to place an order:\n\n${orderSummary}\n\nSubtotal: ₱${subtotal.toLocaleString('en-PH')}\n\nPlease assist me with payment and delivery details.`;
-
-    const messengerLink = "https://www.facebook.com/share/1CTFL9RJDi/?mibextid=wwXIfr";
-
-    if (confirm("Your order summary:\n\n" + message + "\n\nClick OK to continue to Facebook Messenger.")) {
-      window.open(messengerLink, "_blank");
-    }
+function checkout() {
+  if (cart.length === 0) {
+    alert("Your shopping bag is empty!");
+    return;
   }
+
+  const summary = document.getElementById('checkout-summary');
+
+  const orderItems = cart.map(item => `
+    <div class="cart-item">
+      <span>${item.name} × ${item.quantity}</span>
+      <strong>₱${(products[item.name] * item.quantity).toLocaleString('en-PH')}</strong>
+    </div>
+  `).join('');
+
+  const total = cart.reduce((sum, item) =>
+    sum + products[item.name] * item.quantity, 0
+  );
+
+  summary.innerHTML = orderItems + `
+    <div class="cart-total">
+      <strong>Total</strong>
+      <strong>₱${total.toLocaleString('en-PH')}</strong>
+    </div>
+  `;
+
+  toggleCart();
+  document.getElementById('checkout-panel').classList.add('open');
+}
+
+function closeCheckout() {
+  document.getElementById('checkout-panel').classList.remove('open');
+}
+
+function showGCash() {
+  document.getElementById('gcash-details').style.display = 'block';
+}
+
+function payMessenger() {
+  const orderSummary = cart.map(item =>
+    `${item.name} x ${item.quantity} - ₱${(products[item.name] * item.quantity).toLocaleString('en-PH')}`
+  ).join('\n');
+
+  const total = cart.reduce((sum, item) =>
+    sum + products[item.name] * item.quantity, 0
+  );
+
+  const message = `Hello Alvera! I'd like to place an order:\n\n${orderSummary}\n\nTotal: ₱${total.toLocaleString('en-PH')}`;
+
+  window.open(
+    "https://m.me/1CTFL9RJDi",
+    "_blank"
+  );
+}
 
   window.toggleCart = toggleCart;
   window.addToCart = addToCart;
   window.changeQuantity = changeQuantity;
   window.removeFromCart = removeFromCart;
   window.checkout = checkout;
-
+window.closeCheckout = closeCheckout;
+window.showGCash = showGCash;
+window.payMessenger = payMessenger;
 })();
 </script>
 
