@@ -609,130 +609,117 @@
     </p>
   </aside>
 
-  <script>
-    let cart = [];
 
-    function toggleCart() {
-      document.getElementById('cart-panel').classList.toggle('open');
-      document.getElementById('overlay').classList.toggle('show');
+<script>
+  const products = {
+    Ruva: 350,
+    Velora: 350,
+    Elvia: 350,
+    Velyn: 350,
+    Sol: 350,
+    Delilah: 350,
+    Lira: 350,
+    Aero: 350,
+    "Linen Spray": 210,
+    "Reed Diffuser": 350
+  };
+
+  let cart = [];
+
+  function toggleCart() {
+    document.getElementById('cart-panel').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('show');
+  }
+
+  function addToCart(name) {
+    const existingItem = cart.find(item => item.name === name);
+
+    if (existingItem) {
+      existingItem.quantity++;
+    } else {
+      cart.push({ name: name, quantity: 1 });
     }
-    
-const products = {
-  Ruva: 350,
-  Velora: 350,
-  Elvia: 350,
-  Velyn: 350,
-  Sol: 350,
-  Delilah: 350,
-  Lira: 350,
-  Aero: 350,
-  "Linen Spray": 210,
-  "Reed Diffuser": 350
-};
 
-let cart = [];
+    updateCart();
 
-function toggleCart() {
-  document.getElementById('cart-panel').classList.toggle('open');
-  document.getElementById('overlay').classList.toggle('show');
-}
-
-function addToCart(name) {
-  const existingItem = cart.find(item => item.name === name);
-
-  if (existingItem) {
-    existingItem.quantity++;
-  } else {
-    cart.push({ name: name, quantity: 1 });
+    if (!document.getElementById('cart-panel').classList.contains('open')) {
+      toggleCart();
+    }
   }
 
-  updateCart();
+  function updateCart() {
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById('cart-count').textContent = totalItems;
 
-  if (!document.getElementById('cart-panel').classList.contains('open')) {
-    toggleCart();
-  }
-}
+    const container = document.getElementById('cart-items');
 
-function updateCart() {
-  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-  document.getElementById('cart-count').textContent = totalItems;
+    if (cart.length === 0) {
+      container.innerHTML = '<p class="empty">Your bag is currently empty.</p>';
+      return;
+    }
 
-  const container = document.getElementById('cart-items');
-
-  if (cart.length === 0) {
-    container.innerHTML = '<p class="empty">Your bag is currently empty.</p>';
-    return;
-  }
-
-  container.innerHTML = cart.map((item, index) => `
-    <div class="cart-item">
-      <div>
-        <strong>${item.name}</strong>
-        <p>₱${products[item.name].toLocaleString('en-PH')}</p>
-        <button class="remove-btn" onclick="changeQuantity(${index}, -1)">−</button>
-        <span>${item.quantity}</span>
-        <button class="remove-btn" onclick="changeQuantity(${index}, 1)">+</button>
+    container.innerHTML = cart.map((item, index) => `
+      <div class="cart-item">
+        <div>
+          <strong>${item.name}</strong>
+          <p>₱${products[item.name].toLocaleString('en-PH')}</p>
+          <button class="remove-btn" onclick="changeQuantity(${index}, -1)">−</button>
+          <span>${item.quantity}</span>
+          <button class="remove-btn" onclick="changeQuantity(${index}, 1)">+</button>
+        </div>
+        <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
       </div>
-      <button class="remove-btn" onclick="removeFromCart(${index})">
-        Remove
-      </button>
-    </div>
-  `).join('');
+    `).join('');
 
-  const subtotal = cart.reduce((sum, item) => {
-    return sum + (products[item.name] * item.quantity);
-  }, 0);
+    const subtotal = cart.reduce((sum, item) => {
+      return sum + products[item.name] * item.quantity;
+    }, 0);
 
-  container.innerHTML += `
-    <div class="cart-total">
-      <strong>Subtotal</strong>
-      <strong>₱${subtotal.toLocaleString('en-PH')}</strong>
-    </div>
-  `;
-}
+    container.innerHTML += `
+      <div class="cart-total">
+        <strong>Subtotal</strong>
+        <strong>₱${subtotal.toLocaleString('en-PH')}</strong>
+      </div>
+    `;
+  }
 
-function changeQuantity(index, amount) {
-  cart[index].quantity += amount;
+  function changeQuantity(index, amount) {
+    cart[index].quantity += amount;
 
-  if (cart[index].quantity <= 0) {
+    if (cart[index].quantity <= 0) {
+      cart.splice(index, 1);
+    }
+
+    updateCart();
+  }
+
+  function removeFromCart(index) {
     cart.splice(index, 1);
+    updateCart();
   }
 
-  updateCart();
-}
+  function checkout() {
+    if (cart.length === 0) {
+      alert("Your shopping bag is empty!");
+      return;
+    }
 
-function removeFromCart(index) {
-  cart.splice(index, 1);
-  updateCart();
-}
-function checkout() {
-  if (cart.length === 0) {
-    alert("Your shopping bag is empty!");
-    return;
+    const orderSummary = cart.map(item =>
+      `${item.name} x ${item.quantity} - ₱${(products[item.name] * item.quantity).toLocaleString('en-PH')}`
+    ).join('\n');
+
+    const subtotal = cart.reduce((sum, item) =>
+      sum + products[item.name] * item.quantity, 0
+    );
+
+    const message = `Hello Alvera! I'd like to place an order:\n\n${orderSummary}\n\nSubtotal: ₱${subtotal.toLocaleString('en-PH')}\n\nPlease assist me with payment and delivery details.`;
+
+    const messengerLink = "https://www.facebook.com/share/1CTFL9RJDi/?mibextid=wwXIfr";
+
+    if (confirm("Your order summary:\n\n" + message + "\n\nClick OK to continue to Facebook Messenger.")) {
+      window.open(messengerLink, "_blank");
+    }
   }
-
-  const orderSummary = cart.map(item => {
-    return `${item.name} x ${item.quantity} - ₱${(products[item.name] * item.quantity).toLocaleString('en-PH')}`;
-  }).join('\n');
-
-  const subtotal = cart.reduce((sum, item) => {
-    return sum + (products[item.name] * item.quantity);
-  }, 0);
-
-  const message = `Hello Alvera! I'd like to place an order:\n\n${orderSummary}\n\nSubtotal: ₱${subtotal.toLocaleString('en-PH')}\n\nPlease assist me with payment and delivery details.`;
-
-  const messengerLink = "https://www.facebook.com/share/1CTFL9RJDi/?mibextid=wwXIfr";
-
-  const choice = confirm(
-    "Your order summary:\n\n" + message +
-    "\n\nClick OK to continue to Facebook Messenger. GCash payment instructions will be available here soon."
-  );
-
-  if (choice) {
-    window.open(messengerLink, "_blank");
-  }
-}
-
 </script>
 
 </body>
