@@ -8,378 +8,37 @@
   <meta name="description" content="Discover the world of Alvera Perfume. Find a fragrance that feels like you.">
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
-  
-:root {
-  --cream: #EBE3D1;
-  --white: #EEEAE9;
-  --brown: #5C5943;
-  --muted: #847E6C;
-  --line: #D9C7B6;
-  --accent: #65624E;
+
+.checkout-area {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
 }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+.checkout-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  background: var(--brown);
+  color: var(--white);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
 
-    html { scroll-behavior: smooth; }
+.checkout-btn:hover {
+  opacity: 0.85;
+}
 
-    body {
-      background: var(--cream);
-      color: var(--brown);
-      font-family: 'DM Sans', sans-serif;
-    }
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
 
-    a { color: inherit; text-decoration: none; }
-
-    button { font: inherit; cursor: pointer; }
-
-    .announcement {
-      background: var(--brown);
-      color: white;
-      text-align: center;
-      padding: 10px;
-      font-size: 10px;
-      letter-spacing: 2px;
-    }
-
-    header {
-      height: 78px;
-      padding: 0 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--white);
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 27px;
-      letter-spacing: 5px;
-    }
-
-    nav { display: flex; gap: 32px; }
-
-    nav a {
-      font-size: 11px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    nav a:hover { color: var(--accent); }
-
-    .bag {
-      background: transparent;
-      border: 1px solid var(--brown);
-      padding: 10px 16px;
-      color: var(--brown);
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
-
-    .hero {
-      min-height: 590px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 90px 20px;
-      background:
-        radial-gradient(ellipse at 50% 55%, #e9ddcd 0%, transparent 65%),
-        linear-gradient(120deg, #f3eee5, #e9dfd2);
-    }
-
-    .hero-content { max-width: 680px; }
-
-    .eyebrow {
-      font-size: 10px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 25px;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 400;
-    }
-
-    h1 {
-      font-size: clamp(55px, 9vw, 100px);
-      letter-spacing: 8px;
-      line-height: 1.1;
-    }
-
-    .hero p {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 21px;
-      margin: 22px 0 35px;
-      color: #746254;
-    }
-
-    .primary-btn {
-      display: inline-block;
-      background: var(--brown);
-      color: white;
-      padding: 16px 32px;
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      border: 1px solid var(--brown);
-      transition: .25s;
-    }
-
-    .primary-btn:hover {
-      background: transparent;
-      color: var(--brown);
-    }
-
-    section { padding: 95px 7%; }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 50px;
-    }
-
-    .section-heading h2 {
-      font-size: 42px;
-      margin-bottom: 12px;
-    }
-
-    .section-heading p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
-    }
-
-    .product-card { text-align: center; }
-
-    .product-image {
-      height: 310px;
-      background: #eee8df;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-
-    .product-card:nth-child(2) .product-image { background: #e9e5da; }
-    .product-card:nth-child(3) .product-image { background: #e6e3dc; }
-    .product-card:nth-child(4) .product-image { background: #e8dfd7; }
-    .product-card:nth-child(5) .product-image { background: #e7e0d6; }
-    .product-card:nth-child(6) .product-image { background: #e5e3dc; }
-    .product-card:nth-child(7) .product-image { background: #e8e0d8; }
-    .product-card:nth-child(8) .product-image { background: #e9e1df; }
-
-    /* Temporary bottle illustration */
-    .bottle {
-      width: 105px;
-      height: 175px;
-      border: 1px solid rgba(90,65,45,.4);
-      border-radius: 9px 9px 13px 13px;
-      background: linear-gradient(110deg, rgba(255,255,255,.8), rgba(255,255,255,.15) 50%, rgba(130,100,70,.15));
-      box-shadow: 12px 18px 28px rgba(65,45,30,.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      transition: transform .3s;
-    }
-
-    .product-card:hover .bottle { transform: translateY(-8px); }
-
-    .bottle::before {
-      content: '';
-      position: absolute;
-      top: -25px;
-      width: 30px;
-      height: 25px;
-      background: #b7a28c;
-      border-radius: 4px 4px 0 0;
-    }
-
-    .bottle::after {
-      content: 'ALVERA';
-      font-family: 'Playfair Display', serif;
-      font-size: 11px;
-      letter-spacing: 2px;
-      color: #695647;
-    }
-
-    .product-card h3 { font-size: 24px; margin-bottom: 7px; }
-
-    .product-card p {
-      color: var(--muted);
-      font-size: 11px;
-      min-height: 34px;
-      line-height: 1.6;
-      padding: 0 5px;
-    }
-
-    .add-btn {
-      background: transparent;
-      border: 1px solid var(--brown);
-      padding: 11px 20px;
-      margin-top: 14px;
-      font-size: 9px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--brown);
-    }
-
-    .add-btn:hover { background: var(--brown); color: white; }
-
-    .about {
-      background: #eae3d9;
-      text-align: center;
-      padding: 100px 20px;
-    }
-
-    .about-inner { max-width: 620px; margin: auto; }
-
-    .about h2 { font-size: 43px; margin-bottom: 22px; }
-
-    .about p {
-      font-size: 13px;
-      line-height: 2;
-      color: #776b60;
-    }
-
-    .about .primary-btn { margin-top: 28px; }
-
-    .footer {
-      background: var(--brown);
-      color: #f8f6f1;
-      text-align: center;
-      padding: 60px 20px 30px;
-    }
-
-    .footer .logo { font-size: 30px; }
-
-    .footer p {
-      font-size: 11px;
-      color: #d0c2b4;
-      margin: 16px 0 25px;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 25px;
-      flex-wrap: wrap;
-      margin-bottom: 35px;
-    }
-
-    .footer-links a {
-      font-size: 10px;
-      letter-spacing: 1px;
-    }
-
-    .copyright {
-      border-top: 1px solid #746459;
-      padding-top: 22px;
-      font-size: 9px;
-      color: #c8b9aa;
-    }
-
-    /* Shopping bag panel */
-    .cart-panel {
-      position: fixed;
-      top: 0;
-      right: -400px;
-      width: min(360px, 90%);
-      height: 100vh;
-      background: var(--white);
-      z-index: 30;
-      padding: 30px;
-      box-shadow: -5px 0 25px rgba(0,0,0,.1);
-      transition: right .3s;
-      overflow-y: auto;
-    }
-
-    .cart-panel.open { right: 0; }
-
-    .cart-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 30px;
-    }
-
-    .cart-top h2 { font-size: 26px; }
-
-    .close-btn {
-      border: 0;
-      background: none;
-      font-size: 25px;
-    }
-
-    .cart-item {
-      padding: 15px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .remove-btn {
-      border: 0;
-      background: none;
-      color: var(--muted);
-      font-size: 11px;
-      text-decoration: underline;
-    }
-
-    .empty { color: var(--muted); font-size: 13px; }
-
-    .cart-note {
-      font-size: 11px;
-      line-height: 1.8;
-      color: var(--muted);
-      margin-top: 25px;
-    }
-
-    .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.3);
-      z-index: 20;
-    }
-
-    .overlay.show { display: block; }
-
-    @media (max-width: 850px) {
-      .products { grid-template-columns: repeat(2, 1fr); }
-      .product-image { height: 260px; }
-      header { padding: 0 5%; }
-      nav { gap: 15px; }
-    }
-
-    @media (max-width: 560px) {
-      header { height: 68px; }
-      .logo { font-size: 21px; letter-spacing: 3px; }
-      nav { display: none; }
-      section { padding: 70px 5%; }
-      .products { gap: 12px; }
-      .product-image { height: 220px; }
-      .bottle { transform: scale(.85); }
-      .product-card h3 { font-size: 21px; }
-      .section-heading h2, .about h2 { font-size: 34px; }
-      .hero { min-height: 490px; }
-    }
   </style>
 </head>
 
@@ -560,10 +219,16 @@
       <h2>Your Bag</h2>
       <button class="close-btn" onclick="toggleCart()">×</button>
     </div>
+   
+<div id="cart-items">
+  <p class="empty">Your bag is currently empty.</p>
+</div>
 
-    <div id="cart-items">
-      <p class="empty">Your bag is currently empty.</p>
-    </div>
+<div class="checkout-area">
+  <button class="checkout-btn" onclick="checkout()">
+    Proceed to Checkout
+  </button>
+</div>
 
     <p class="cart-note">
       This is a preview of our shopping bag.
@@ -579,40 +244,124 @@
       document.getElementById('cart-panel').classList.toggle('open');
       document.getElementById('overlay').classList.toggle('show');
     }
+    
+const products = {
+  Ruva: 350,
+  Velora: 350,
+  Elvia: 350,
+  Velyn: 350,
+  Sol: 350,
+  Delilah: 350,
+  Lira: 350,
+  Aero: 350,
+  "Linen Spray": 210,
+  "Reed Diffuser": 350
+};
 
-    function addToCart(name) {
-      cart.push(name);
-      updateCart();
-      if (!document.getElementById('cart-panel').classList.contains('open')) {
-        toggleCart();
-      }
-    }
+let cart = [];
 
-    function removeFromCart(index) {
-      cart.splice(index, 1);
-      updateCart();
-    }
+function toggleCart() {
+  document.getElementById('cart-panel').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
 
-    function updateCart() {
-      document.getElementById('cart-count').textContent = cart.length;
+function addToCart(name) {
+  const existingItem = cart.find(item => item.name === name);
 
-      const container = document.getElementById('cart-items');
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    cart.push({ name: name, quantity: 1 });
+  }
 
-      if (cart.length === 0) {
-        container.innerHTML = '<p class="empty">Your bag is currently empty.</p>';
-        return;
-      }
+  updateCart();
 
-      container.innerHTML = cart.map((item, index) => `
-        <div class="cart-item">
-          <span>${item}</span>
-          <button class="remove-btn" onclick="removeFromCart(${index})">
-            Remove
-          </button>
-        </div>
-      `).join('');
-    }
-  </script>
+  if (!document.getElementById('cart-panel').classList.contains('open')) {
+    toggleCart();
+  }
+}
+
+function updateCart() {
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById('cart-count').textContent = totalItems;
+
+  const container = document.getElementById('cart-items');
+
+  if (cart.length === 0) {
+    container.innerHTML = '<p class="empty">Your bag is currently empty.</p>';
+    return;
+  }
+
+  container.innerHTML = cart.map((item, index) => `
+    <div class="cart-item">
+      <div>
+        <strong>${item.name}</strong>
+        <p>₱${products[item.name].toLocaleString('en-PH')}</p>
+        <button class="remove-btn" onclick="changeQuantity(${index}, -1)">−</button>
+        <span>${item.quantity}</span>
+        <button class="remove-btn" onclick="changeQuantity(${index}, 1)">+</button>
+      </div>
+      <button class="remove-btn" onclick="removeFromCart(${index})">
+        Remove
+      </button>
+    </div>
+  `).join('');
+
+  const subtotal = cart.reduce((sum, item) => {
+    return sum + (products[item.name] * item.quantity);
+  }, 0);
+
+  container.innerHTML += `
+    <div class="cart-total">
+      <strong>Subtotal</strong>
+      <strong>₱${subtotal.toLocaleString('en-PH')}</strong>
+    </div>
+  `;
+}
+
+function changeQuantity(index, amount) {
+  cart[index].quantity += amount;
+
+  if (cart[index].quantity <= 0) {
+    cart.splice(index, 1);
+  }
+
+  updateCart();
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
+function checkout() {
+  if (cart.length === 0) {
+    alert("Your shopping bag is empty!");
+    return;
+  }
+
+  const orderSummary = cart.map(item => {
+    return `${item.name} x ${item.quantity} - ₱${(products[item.name] * item.quantity).toLocaleString('en-PH')}`;
+  }).join('\n');
+
+  const subtotal = cart.reduce((sum, item) => {
+    return sum + (products[item.name] * item.quantity);
+  }, 0);
+
+  const message = `Hello Alvera! I'd like to place an order:\n\n${orderSummary}\n\nSubtotal: ₱${subtotal.toLocaleString('en-PH')}\n\nPlease assist me with payment and delivery details.`;
+
+  const messengerLink = "https://www.facebook.com/share/1CTFL9RJDi/?mibextid=wwXIfr";
+
+  const choice = confirm(
+    "Your order summary:\n\n" + message +
+    "\n\nClick OK to continue to Facebook Messenger. GCash payment instructions will be available here soon."
+  );
+
+  if (choice) {
+    window.open(messengerLink, "_blank");
+  }
+}
+
+</script>
 
 </body>
 </html>
