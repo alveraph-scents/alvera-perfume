@@ -609,8 +609,8 @@
     </p>
   </aside>
 
-
 <script>
+(function() {
   const products = {
     Ruva: 350,
     Velora: 350,
@@ -671,9 +671,9 @@
       </div>
     `).join('');
 
-    const subtotal = cart.reduce((sum, item) => {
-      return sum + products[item.name] * item.quantity;
-    }, 0);
+    const subtotal = cart.reduce((sum, item) =>
+      sum + products[item.name] * item.quantity, 0
+    );
 
     container.innerHTML += `
       <div class="cart-total">
@@ -720,6 +720,14 @@
       window.open(messengerLink, "_blank");
     }
   }
+
+  window.toggleCart = toggleCart;
+  window.addToCart = addToCart;
+  window.changeQuantity = changeQuantity;
+  window.removeFromCart = removeFromCart;
+  window.checkout = checkout;
+
+})();
 </script>
 
 </body>
